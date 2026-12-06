@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Laughing Owl | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The Laughing Owl</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p>One native bird in New Zealand that has <span class="v b2" data-word="managed to" data-level="b2">managed to</span> survive the <span class="v b2" data-word="introduction" data-level="b2">introduction</span> of non-native species is the <span class="v b2" data-word="morepork" data-level="b2">morepork</span>. However, another owl, the <strong>laughing owl</strong>, is now <span class="v c1" data-word="extinct" data-level="c1">extinct</span>. As an island country with a <span class="v b2" data-word="fauna" data-level="b2">fauna</span> <span class="v b2" data-word="dominated" data-level="b2">dominated</span> by birds, New Zealand was once home to an owl species which is now extinct, ‘the laughing owl', named for its <span class="v b2" data-word="distinctive" data-level="b2">distinctive</span> cry. This bird was <span class="v b2" data-word="widespread" data-level="b2">widespread</span> throughout the islands when European <span class="v b2" data-word="settlers" data-level="b2">settlers</span> arrived in the middle of the 19th century and it remained in good numbers for some years thereafter. While other native birds suffered from <span class="v b2" data-word="predation" data-level="b2">predation</span> by the Polynesian rat, the laughing owl <span class="v b2" data-word="turned the tables" data-level="b2">turned the tables</span> and <span class="v b2" data-word="adapted" data-level="b2">adapted</span> its diet to include the <span class="v b2" data-word="rodent" data-level="b2">rodent</span>. It was also <span class="v b2" data-word="capable" data-level="b2">capable</span> of catching and killing the morepork, another New Zealand owl, and even larger birds, such as the weka. However, the laughing owl was <span class="v b2" data-word="wiped out" data-level="b2">wiped out</span> around the beginning of the 20th century. Its <span class="v b2" data-word="demise" data-level="b2">demise</span> was caused by <span class="v b2" data-word="specimen" data-level="b2">specimen</span> collectors, <span class="v b2" data-word="habitat" data-level="b2">habitat</span> changes, and non-native <span class="v b2" data-word="predators" data-level="b2">predators</span> including cats and <span class="v b2" data-word="stoats" data-level="b2">stoats</span>. Surprisingly, it is the smaller owl, the morepork, that has managed to survive until this day.</p>
+        <p><span class="v b2" data-word="Speckled" data-level="b2">Speckled</span> dark brown, with yellow eyes and long tails, moreporks are around <span class="v b2" data-word="29 centimeters" data-level="b2">29 centimeters</span> long from head to tail and 175 grams in weight. Moreporks have <span class="v b2" data-word="fringes" data-level="b2">fringes</span> on the <span class="v b1" data-word="edge" data-level="b1">edge</span> of their <span class="v b1" data-word="feathers" data-level="b1">feathers</span>, so they can fly almost silently and not <span class="v b1" data-word="alert" data-level="b1">alert</span> potential <span class="v b2" data-word="prey" data-level="b2">prey</span>. They have <span class="v b2" data-word="acute" data-level="b2">acute</span> hearing and their large eyes are very <span class="v b2" data-word="sensitive" data-level="b2">sensitive</span> to light.</p>
+        <p>Moreporks nest in tree <span class="v b2" data-word="hollows" data-level="b2">hollows</span>, in <span class="v b2" data-word="clumps" data-level="b2">clumps</span> of plants, or in <span class="v b2" data-word="cavities" data-level="b2">cavities</span> among rocks and roots. In the wild, moreporks usually start nesting in October, although zoo specimens have been recorded nesting in midwinter, possibly <span class="v b2" data-word="stimulated" data-level="b2">stimulated</span> by an <span class="v b2" data-word="ample" data-level="b2">ample</span> food supply. The female lays up to three white eggs, which she <span class="v b2" data-word="incubates" data-level="b2">incubates</span> for 20 to 30 days. During this time, she rarely hunts, and the male brings food to her. Once the <span class="v b1" data-word="chicks" data-level="b1">chicks</span> <span class="v b2" data-word="hatch" data-level="b2">hatch</span>, she stays mainly in the nest until the young owls are fully feathered. When hatched, chicks are covered in light grey down, and have their eyes closed. The eyes do not open until the eighth day after hatching. They can fly for around 35 days.</p>
+        <p>By day, moreporks sleep in <span class="v b2" data-word="roosts" data-level="b2">roosts</span>. By night, they hunt a variety of animals — mainly large <span class="v c1" data-word="invertebrates" data-level="c1">invertebrates</span> including scarab and huhu beetles, moths, caterpillars and spiders. They also take small birds and mice. They can find suitable food in pine forests as well as native forest. A morepork uses its sharp <span class="v b2" data-word="talons" data-level="b2">talons</span> to catch or stun its prey, which it then carries away in its <span class="v b2" data-word="bill" data-level="b2">bill</span>. Moreporks are clever hunters, and birds such as robins, grey warblers and fantails can end up as their prey. In the day, these small birds sometimes <span class="v b2" data-word="mob" data-level="b2">mob</span> <span class="v b2" data-word="drowsy" data-level="b2">drowsy</span> moreporks and chase them away from their roosts. They force the sleepy <span class="v b2" data-word="predators" data-level="b2">predators</span> to search for a more peaceful <span class="v b1" data-word="spot" data-level="b1">spot</span>.</p>
+        <p>Moreporks have proved to be <span class="v c1" data-word="ungracious" data-level="c1">ungracious</span> hosts. Scientists trying to establish a population of <span class="v b2" data-word="plovers" data-level="b2">plovers</span> on Motuora island in New Zealand's Hauraki Gulf were <span class="v b2" data-word="mystified" data-level="b2">mystified</span> <span class="v b2" data-word="as to" data-level="b2">as to</span> why only two birds survived out of 75 placed there. The <span class="v b2" data-word="culprits" data-level="b2">culprits</span> turned out to be five pairs of moreporks that ate or <span class="v b2" data-word="chased away" data-level="b2">chased away</span> the new arrivals.</p>
+        <p>Although moreporks are still considered to be <span class="v b2" data-word="relatively" data-level="b2">relatively</span> common, it is likely that numbers are in gradual decline due to predation and loss of habitat. As the female is a hole-nester, she is <span class="v b2" data-word="vulnerable" data-level="b2">vulnerable</span> to predators such as stoats and possums during the <span class="v b2" data-word="breeding" data-level="b2">breeding</span> season, and eggs and chicks will also be at risk from rats. The use of <span class="v b2" data-word="pesticides" data-level="b2">pesticides</span> is another possible threat to the owls though not a direct one. As moreporks are at the top of the food chain, they could be affected by an <span class="v c1" data-word="accumulative" data-level="c1">accumulative</span> <span class="v b2" data-word="poison" data-level="b2">poison</span> by consuming prey that has <span class="v c1" data-word="ingested" data-level="c1">ingested</span> poison.</p>
+        <p>The New Zealand Department of Conservation <span class="v b2" data-word="is involved in" data-level="b2">is involved in</span> taking steps to ensure the preservation of New Zealand's only native owl. The department <span class="v b2" data-word="is involved in" data-level="b2">is involved in</span> measuring the population of moreporks and has put <span class="v b2" data-word="transmitters" data-level="b2">transmitters</span> on a number of birds to determine survival and <span class="v b2" data-word="mortality" data-level="b2">mortality</span>. As well as being New Zealand's only native owl, the morepork has <span class="v c1" data-word="symbolic and spiritual importance" data-level="c1">symbolic and spiritual importance</span>, so in <span class="v b2" data-word="monitoring" data-level="b2">monitoring</span> the birds it is hoped that the morepork will continue to survive and <span class="v b2" data-word="thrive" data-level="b2">thrive</span>.</p>
+        <p>At <span class="v b1" data-word="dusk" data-level="b1">dusk</span>, the <span class="v b2" data-word="melancholy" data-level="b2">melancholy</span> sound of the morepork can be heard in forests and parks as it calls to other moreporks and <span class="v c1" data-word="claims territory" data-level="c1">claims territory</span>. Its Maori name (ruru) echoes its two-part cry. In the tradition of the Maori people of New Zealand, the morepork, or ruru, was often seen as a careful <span class="v b2" data-word="guardian" data-level="b2">guardian</span>. A number of sayings referred to the bird's <span class="v b2" data-word="alertness" data-level="b2">alertness</span>. As a bird of the night, it was associated with <span class="v c1" data-word="the spirit world" data-level="c1">the spirit world</span>. Moreporks were believed to act as <span class="v c1" data-word="messengers" data-level="c1">messengers</span> to the gods in the heavens, flying along spiritual paths in the sky. They were the <span class="v c1" data-word="mediums" data-level="c1">mediums</span> used to communicate with the gods. The occasional high, piercing call of the morepork signified bad news, but the lower-pitched and more common 'ruru' call <span class="v c1" data-word="heralded" data-level="c1">heralded</span> good news.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: "NOT GIVEN", q2: "FALSE", q3: "TRUE", q4: "TRUE", q5: "FALSE", q6: "NOT GIVEN", q7: "FALSE",
+        q8: ["29 centimeters", "29 centimetres", "29 centimeter", "29 centimetre", "29 cm", "29cm"],
+        q9: ["rocks"], q10: ["bill"], q11: ["day"], q12: ["plovers"], q13: ["poison"]
+    };
+
+    const tfStatements = {
+        1: "Early European settlers made detailed studies of the morepork.",
+        2: "The Polynesian rat had a negative effect on the number of laughing owls.",
+        3: "The laughing owl was larger than the morepork.",
+        4: "Rats pose a risk to young moreporks.",
+        5: "The New Zealand Department of Conservation is hoping to limit the population of moreporks.",
+        6: "Other bird species are frightened away when they hear the morepork’s cry.",
+        7: "In Maori tradition, the low call of the morepork had negative associations."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "<b>Early European settlers</b>, <b>detailed studies</b> of the morepork",
+            loc: "Đoạn 1, câu 4",
+            quote: "This bird was widespread throughout the islands when <b>European settlers arrived</b> in the middle of the 19th century and it remained in good numbers for some years thereafter.",
+            vi: "Bài chỉ nhắc người châu Âu tới New Zealand vào giữa thế kỷ 19, và câu này nói về <b>cú cười</b> (laughing owl), không phải cú morepork. Bài <b>không hề nói</b> họ nghiên cứu chi tiết loài morepork. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Đoạn 1 có nhắc \"specimen collectors\" (người sưu tầm mẫu vật), nhưng đó là một nguyên nhân khiến cú cười tuyệt chủng, không phải nghiên cứu về morepork. Đừng đánh đồng \"collect\" với \"study\"."
+        },
+        2: {
+            kw: "<b>Polynesian rat</b>, <b>negative effect</b> on the number of laughing owls",
+            loc: "Đoạn 1, câu 4 và câu 5",
+            quote: "...it <b>remained in good numbers</b> for some years thereafter. While other native birds suffered from predation by the Polynesian rat, the laughing owl <b>turned the tables</b> and <b>adapted its diet to include the rodent</b>.",
+            vi: "Các loài chim bản địa khác bị chuột Polynesia săn, nhưng cú cười thì \"turned the tables\" (lật ngược thế cờ): nó <b>ăn luôn</b> con chuột. Chuột trở thành nguồn thức ăn, và cú cười vẫn \"remained in good numbers\" (duy trì số lượng tốt). Đề nói chuột gây ảnh hưởng tiêu cực tới số lượng cú cười, trái với bài. Đáp án: <b>FALSE</b>.",
+            tip: "\"turn the tables\" là thành ngữ: đảo ngược tình thế, bên bị đe dọa trở thành bên chiếm ưu thế. Hiểu thành ngữ này là chìa khóa của câu."
+        },
+        3: {
+            kw: "laughing owl was <b>larger</b> than the morepork",
+            loc: "Đoạn 1, câu 6 và câu cuối",
+            quote: "It was also capable of catching and killing <b>the morepork</b>, another New Zealand owl, and even larger birds, such as the weka. ... Surprisingly, it is <b>the smaller owl, the morepork</b>, that has managed to survive until this day.",
+            vi: "Bài gọi morepork là \"the smaller owl\" (con cú nhỏ hơn) khi so với cú cười. Thêm nữa, cú cười có thể bắt và giết morepork. Vậy cú cười lớn hơn morepork. Đáp án: <b>TRUE</b>.",
+            tip: "Thông tin so sánh nằm ở <b>câu cuối</b> đoạn 1, cách xa câu nói về con mồi. Đọc hết đoạn rồi mới kết luận."
+        },
+        4: {
+            kw: "<b>Rats</b> pose a risk to <b>young moreporks</b>",
+            loc: "Đoạn 6, câu 2",
+            quote: "...she is vulnerable to predators such as stoats and possums during the breeding season, and <b>eggs and chicks will also be at risk from rats</b>.",
+            vi: "\"pose a risk to\" ứng với \"be at risk from\" (gặp nguy hiểm từ). \"young moreporks\" = \"chicks\" (chim non). Thông tin khớp, nên đáp án là <b>TRUE</b>.",
+            tip: "Đề và bài đảo vai chủ ngữ: đề nói \"Rats pose a risk to chicks\", bài nói \"chicks will be at risk from rats\". Nghĩa vẫn giống nhau."
+        },
+        5: {
+            kw: "Department of Conservation hoping to <b>limit the population</b>",
+            loc: "Đoạn 7",
+            quote: "The New Zealand Department of Conservation is involved in taking steps to <b>ensure the preservation</b> of New Zealand's only native owl. ... it is hoped that the morepork will <b>continue to survive and thrive</b>.",
+            vi: "Cơ quan Bảo tồn muốn <b>bảo vệ</b> cú morepork và hy vọng loài này tiếp tục sống sót và phát triển mạnh. Họ đo số lượng và gắn máy phát tín hiệu để theo dõi, không phải để hạn chế. \"limit\" (hạn chế) trái với \"preservation\" và \"thrive\". Đáp án: <b>FALSE</b>.",
+            tip: "\"measuring the population\" (đo số lượng) dễ làm nhầm với \"limit the population\". Đo đếm là để theo dõi, không phải để cắt giảm."
+        },
+        6: {
+            kw: "other bird species <b>frightened away</b> when they <b>hear the morepork’s cry</b>",
+            loc: "Đoạn 4 và đoạn 8",
+            quote: "In the day, these small birds sometimes <b>mob drowsy moreporks and chase them away</b> from their roosts. ... At dusk, the melancholy sound of the morepork can be heard ... as it <b>calls to other moreporks and claims territory</b>.",
+            vi: "Bài nói tiếng kêu của morepork dùng để gọi đồng loại và đánh dấu lãnh thổ. Bài <b>không nói</b> các loài chim khác sợ hãi bỏ đi khi nghe tiếng kêu này. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Bẫy: đoạn 4 có \"chase them away\", nhưng đó là chim nhỏ đuổi morepork, không phải morepork làm chim khác sợ. Không câu nào nối tiếng kêu với phản ứng của các loài chim khác."
+        },
+        7: {
+            kw: "Maori tradition, <b>low call</b>, <b>negative associations</b>",
+            loc: "Đoạn 8, câu cuối",
+            quote: "The occasional high, piercing call of the morepork signified bad news, but the <b>lower-pitched</b> and more common 'ruru' call <b>heralded good news</b>.",
+            vi: "\"low call\" = \"lower-pitched call\" (tiếng kêu trầm). Tiếng kêu trầm báo hiệu tin <b>tốt</b> (\"heralded good news\"). Tiếng kêu cao, chói tai mới báo tin xấu. Đề nói tiếng kêu trầm mang nghĩa tiêu cực, trái với bài. Đáp án: <b>FALSE</b>.",
+            tip: "Đề đã tráo ý của hai tiếng kêu. Khi bài có hai đối tượng đối lập (high / low), hãy kiểm tra kỹ mỗi đối tượng đi với ý nào."
+        },
+        8: {
+            kw: "<b>approximately</b> ______ <b>in length</b>",
+            loc: "Đoạn 2, câu 1",
+            quote: "Speckled dark brown, with yellow eyes and long tails, moreporks are <b>around 29 centimeters long</b> from head to tail and 175 grams in weight.",
+            vi: "\"approximately\" = \"around\" (khoảng). \"in length\" = \"long\" (dài). Đáp án: <b>29 centimeters</b> (chấp nhận cả 29 cm hoặc 29 centimetres).",
+            tip: "Đề cho phép ONE WORD AND/OR A NUMBER, nên \"29 centimeters\" (một số và một từ) là hợp lệ. Nên ghi kèm đơn vị, vì chỉ ghi \"29\" thì không rõ là 29 gì. Đừng nhầm với \"175\" vì đó là cân nặng."
+        },
+        9: {
+            kw: "nests in trees, plants or <b>spaces in roots and</b> ______",
+            loc: "Đoạn 3, câu 1",
+            quote: "Moreporks nest in <b>tree hollows</b>, in <b>clumps of plants</b>, or in <b>cavities among rocks and roots</b>.",
+            vi: "\"trees\" = \"tree hollows\", \"plants\" = \"clumps of plants\", \"spaces\" = \"cavities\" (hốc). Đề đã có \"roots\", nên từ còn thiếu là <b>rocks</b> (đá).",
+            tip: "Đề đảo thứ tự \"rocks and roots\" thành \"roots and ______\". Đọc kỹ để không điền lại \"roots\"."
+        },
+        10: {
+            kw: "<b>transports</b> its prey using its ______",
+            loc: "Đoạn 4, câu 5",
+            quote: "A morepork uses its sharp talons to catch or stun its prey, which it then <b>carries away in its bill</b>.",
+            vi: "\"transports\" = \"carries away\" (mang đi). Morepork dùng móng vuốt (talons) để bắt mồi, rồi dùng <b>mỏ</b> để mang mồi đi. Đáp án: <b>bill</b>.",
+            tip: "Bẫy: \"talons\" cũng nằm trong câu, nhưng móng vuốt dùng để <b>bắt hoặc làm choáng</b> con mồi, không phải để mang đi."
+        },
+        11: {
+            kw: "<b>chased away by other birds</b> during the ______",
+            loc: "Đoạn 4, câu 7",
+            quote: "<b>In the day</b>, these small birds sometimes mob drowsy moreporks and <b>chase them away</b> from their roosts.",
+            vi: "\"other birds\" = \"these small birds\" (robins, grey warblers, fantails). \"chased away\" = \"chase them away\". Việc này xảy ra \"in the day\", nên đáp án là <b>day</b>.",
+            tip: "Đừng điền \"night\": ban đêm là lúc morepork đi săn. Ban ngày nó buồn ngủ (\"drowsy\") nên mới bị chim nhỏ xua đuổi."
+        },
+        12: {
+            kw: "<b>attacked</b> ______ that had been <b>introduced to Motuora island</b>",
+            loc: "Đoạn 5",
+            quote: "Scientists trying to establish a population of <b>plovers on Motuora island</b> ... were mystified as to why only two birds survived out of 75 placed there. The culprits turned out to be five pairs of moreporks that <b>ate or chased away</b> the new arrivals.",
+            vi: "\"introduced to\" ứng với \"establish a population ... placed there\" (đưa tới để lập quần thể). \"attacked\" ứng với \"ate or chased away\". Loài chim bị morepork tấn công là <b>plovers</b> (chim choi choi).",
+            tip: "Viết dạng số nhiều \"plovers\", vì có 75 con được thả và trước chỗ trống không có mạo từ \"a\"."
+        },
+        13: {
+            kw: "may be <b>exposed to</b> ______ <b>in their prey</b>",
+            loc: "Đoạn 6, câu 3 và câu 4",
+            quote: "The use of pesticides is another possible threat to the owls though not a direct one. As moreporks are at the top of the food chain, they could be affected by an accumulative <b>poison</b> by consuming <b>prey that has ingested poison</b>.",
+            vi: "\"may be exposed to\" ứng với \"could be affected by\". \"in their prey\" ứng với \"consuming prey that has ingested poison\" (ăn con mồi đã nuốt phải chất độc). Đáp án: <b>poison</b>.",
+            tip: "Không điền \"pesticides\": bài nói thuốc trừ sâu chỉ là mối đe dọa <b>gián tiếp</b>, còn thứ nằm trong con mồi là \"poison\"."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 7 ? 'tf' : 'gap';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = Array.isArray(key) ? key[0] : key;
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-tf">
+            <h2>Questions 1–7</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 1–7 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 1; n <= 7; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 8–13</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 8–13 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The Morepork</h3>
+                <h4>Appearance</h4>
+                <ul>
+                    <li>approximately ${gapInput(8, 140)} in length</li>
+                    <li>large yellow eyes</li>
+                    <li>feathers with fringes to enable quiet flight</li>
+                </ul>
+                <h4>Nesting</h4>
+                <ul>
+                    <li>nests in trees, plants or spaces in roots and ${gapInput(9)}</li>
+                    <li>after about 35 days, baby moreporks are capable of leaving the nest</li>
+                </ul>
+                <h4>Hunting</h4>
+                <ul>
+                    <li>transports its prey using its ${gapInput(10)}</li>
+                    <li>can be chased away by other birds during the ${gapInput(11)}</li>
+                    <li>attacked ${gapInput(12)} that had been introduced to Motuora island</li>
+                </ul>
+                <h4>Threats</h4>
+                <ul>
+                    <li>may be exposed to ${gapInput(13)} in their prey</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 8–13</div>
+            ${[8, 9, 10, 11, 12, 13].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (1–7)
+        for (let n = 1; n <= 7; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        // Ô điền từ (8–13)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (n <= 7) {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "extinct", lvl: "c1", en: "no longer existing", vn: "Tuyệt chủng", syn: "vanished, died out", ipa: "/ɪkˈstɪŋkt/" },
+        { w: "fauna", lvl: "b2", en: "animals of a region", vn: "Động vật", syn: "wildlife", ipa: "/ˈfɔː.nə/" },
+        { w: "distinctive", lvl: "b2", en: "characteristic, unique", vn: "Đặc biệt", syn: "distinguishing", ipa: "/dɪˈstɪŋk.tɪv/" },
+        { w: "widespread", lvl: "b2", en: "found over a large area", vn: "Phổ biến rộng rãi", syn: "ubiquitous", ipa: "/ˈwaɪd.spred/" },
+        { w: "settlers", lvl: "b2", en: "people who move to a new area", vn: "Người định cư", syn: "colonists", ipa: "/ˈset.ləz/" },
+        { w: "predation", lvl: "b2", en: "preying on other animals", vn: "Sự săn mồi", syn: "hunting", ipa: "/prɪˈdeɪ.ʃən/" },
+        { w: "rodent", lvl: "b2", en: "small gnawing mammal", vn: "Loài gặm nhấm", syn: "rat, mouse", ipa: "/ˈrəʊ.dənt/" },
+        { w: "capable", lvl: "b2", en: "having ability", vn: "Có khả năng", syn: "competent", ipa: "/ˈkeɪ.pə.bəl/" },
+        { w: "wiped out", lvl: "b2", en: "destroyed completely", vn: "Bị xóa sổ", syn: "annihilated", ipa: "phrase" },
+        { w: "demise", lvl: "b2", en: "death, end", vn: "Sự kết thúc", syn: "downfall", ipa: "/dɪˈmaɪz/" },
+        { w: "specimen", lvl: "b2", en: "individual sample", vn: "Mẫu vật", syn: "example", ipa: "/ˈspes.ə.mɪn/" },
+        { w: "habitat", lvl: "b2", en: "natural home", vn: "Môi trường sống", syn: "environment", ipa: "/ˈhæb.ɪ.tæt/" },
+        { w: "predators", lvl: "b2", en: "animals that hunt others", vn: "Động vật ăn thịt", syn: "hunters", ipa: "/ˈpred.ə.təz/" },
+        { w: "stoats", lvl: "b2", en: "small carnivorous mammals", vn: "Chồn ec-min", syn: "ermine", ipa: "/stəʊts/" },
+        { w: "speckled", lvl: "b2", en: "covered with small spots", vn: "Lốm đốm", syn: "dappled", ipa: "/ˈspek.əld/" },
+        { w: "acute", lvl: "b2", en: "sharp, keen", vn: "Nhạy bén", syn: "sensitive", ipa: "/əˈkjuːt/" },
+        { w: "sensitive", lvl: "b2", en: "responsive to stimuli", vn: "Nhạy cảm", syn: "delicate", ipa: "/ˈsen.sɪ.tɪv/" },
+        { w: "incubates", lvl: "b2", en: "keeps eggs warm to hatch", vn: "Ấp trứng", syn: "broods", ipa: "/ˈɪŋ.kjə.beɪts/" },
+        { w: "chicks", lvl: "b1", en: "young birds", vn: "Chim non", syn: "hatchlings", ipa: "/tʃɪks/" },
+        { w: "roosts", lvl: "b2", en: "places where birds rest", vn: "Chỗ đậu", syn: "perches", ipa: "/ruːsts/" },
+        { w: "invertebrates", lvl: "c1", en: "animals without backbone", vn: "Động vật không xương sống", syn: "bugs, insects", ipa: "/ɪnˈvɜː.tɪ.brəts/" },
+        { w: "talons", lvl: "b2", en: "sharp claws of a bird", vn: "Vuốt sắc", syn: "claws", ipa: "/ˈtæl.ənz/" },
+        { w: "bill", lvl: "b2", en: "bird's beak", vn: "Mỏ", syn: "beak", ipa: "/bɪl/" },
+        { w: "plovers", lvl: "b2", en: "shorebirds", vn: "Chim choi choi", syn: "lapwings", ipa: "/ˈplʌv.əz/" },
+        { w: "culprits", lvl: "b2", en: "people responsible for wrong", vn: "Thủ phạm", syn: "offenders", ipa: "/ˈkʌl.prɪts/" },
+        { w: "vulnerable", lvl: "b2", en: "exposed to harm", vn: "Dễ bị tổn thương", syn: "at risk", ipa: "/ˈvʌl.nər.ə.bəl/" },
+        { w: "pesticides", lvl: "b2", en: "chemicals to kill pests", vn: "Thuốc trừ sâu", syn: "insecticides", ipa: "/ˈpes.tɪ.saɪdz/" },
+        { w: "accumulative", lvl: "c1", en: "building up over time", vn: "Tích lũy", syn: "cumulative", ipa: "/əˈkjuː.mjə.lə.tɪv/" },
+        { w: "ingested", lvl: "c1", en: "taken into the body", vn: "Đưa vào cơ thể", syn: "consumed", ipa: "/ɪnˈdʒes.tɪd/" },
+        { w: "transmitters", lvl: "b2", en: "devices that send signals", vn: "Máy phát", syn: "beacons", ipa: "/trænzˈmɪt.əz/" },
+        { w: "melancholy", lvl: "b2", en: "sad and pensive", vn: "U sầu", syn: "mournful", ipa: "/ˈmel.əŋ.kɒl.i/" },
+        { w: "guardian", lvl: "b2", en: "protector", vn: "Người bảo vệ", syn: "custodian", ipa: "/ˈɡɑː.di.ən/" },
+        { w: "alertness", lvl: "b2", en: "vigilance, watchfulness", vn: "Sự cảnh giác", syn: "attentiveness", ipa: "/əˈlɜːt.nəs/" },
+        { w: "messengers", lvl: "c1", en: "people who carry messages", vn: "Sứ giả", syn: "couriers", ipa: "/ˈmes.ɪn.dʒəz/" },
+        { w: "mediums", lvl: "c1", en: "intermediaries", vn: "Phương tiện", syn: "channels", ipa: "/ˈmiː.di.əmz/" },
+        { w: "heralded", lvl: "c1", en: "announced, signaled", vn: "Báo hiệu", syn: "proclaimed", ipa: "/ˈher.əld.ɪd/" },
+        // New added words:
+        { w: "managed to", lvl: "b2", en: "succeeded in doing something", vn: "xoay sở để", syn: "succeeded in", ipa: "phrase" },
+        { w: "introduction", lvl: "b2", en: "bringing something new", vn: "Sự du nhập", syn: "arrival", ipa: "/ˌɪn.trəˈdʌk.ʃən/" },
+        { w: "morepork", lvl: "b2", en: "native New Zealand owl", vn: "Cú morepork", syn: "ruru", ipa: "/ˈmɔː.pɔːk/" },
+        { w: "dominated", lvl: "b2", en: "controlled or influenced", vn: "Chiếm ưu thế", syn: "prevailed", ipa: "/ˈdɒm.ɪ.neɪ.tɪd/" },
+        { w: "turned the tables", lvl: "b2", en: "reversed a situation", vn: "Đảo ngược tình thế", syn: "reversed roles", ipa: "phrase" },
+        { w: "adapted", lvl: "b2", en: "adjusted to new conditions", vn: "Thích nghi", syn: "modified", ipa: "/əˈdæp.tɪd/" },
+        { w: "fringes", lvl: "b2", en: "decorative edges or borders", vn: "Rìa, tua", syn: "edges", ipa: "/ˈfrɪn.dʒɪz/" },
+        { w: "edge", lvl: "b1", en: "outer limit", vn: "Mép, rìa", syn: "border", ipa: "/edʒ/" },
+        { w: "feathers", lvl: "b1", en: "light growths covering a bird", vn: "Lông vũ", syn: "plumage", ipa: "/ˈfeð.əz/" },
+        { w: "alert", lvl: "b1", en: "warn of danger", vn: "Báo động", syn: "warn", ipa: "/əˈlɜːt/" },
+        { w: "prey", lvl: "b2", en: "animal hunted for food", vn: "Con mồi", syn: "quarry", ipa: "/preɪ/" },
+        { w: "hollows", lvl: "b2", en: "empty spaces inside something", vn: "Hốc", syn: "cavities", ipa: "/ˈhɒl.əʊz/" },
+        { w: "clumps", lvl: "b2", en: "groups or clusters", vn: "Bụi, khóm", syn: "clusters", ipa: "/klʌmps/" },
+        { w: "cavities", lvl: "b2", en: "holes or hollow spaces", vn: "Hốc, lỗ hổng", syn: "hollows", ipa: "/ˈkæv.ə.tiz/" },
+        { w: "stimulated", lvl: "b2", en: "encouraged or triggered", vn: "Kích thích", syn: "activated", ipa: "/ˈstɪm.jə.leɪ.tɪd/" },
+        { w: "ample", lvl: "b2", en: "plentiful, enough", vn: "Dồi dào", syn: "abundant", ipa: "/ˈæm.pəl/" },
+        { w: "hatch", lvl: "b2", en: "emerge from an egg", vn: "Nở", syn: "emerge", ipa: "/hætʃ/" },
+        { w: "mob", lvl: "b2", en: "crowd around aggressively", vn: "Tụ tập quấy rầy", syn: "harass", ipa: "/mɒb/" },
+        { w: "drowsy", lvl: "b2", en: "sleepy, half-asleep", vn: "Buồn ngủ", syn: "sleepy", ipa: "/ˈdraʊ.zi/" },
+        { w: "spot", lvl: "b1", en: "a particular place", vn: "Địa điểm", syn: "location", ipa: "/spɒt/" },
+        { w: "ungracious", lvl: "c1", en: "not polite or friendly", vn: "Bất lịch sự", syn: "rude", ipa: "/ʌnˈɡreɪ.ʃəs/" },
+        { w: "mystified", lvl: "b2", en: "confused, puzzled", vn: "Bối rối", syn: "perplexed", ipa: "/ˈmɪs.tɪ.faɪd/" },
+        { w: "as to", lvl: "b2", en: "regarding, concerning", vn: "Về việc", syn: "about", ipa: "phrase" },
+        { w: "chased away", lvl: "b2", en: "forced to leave", vn: "Đuổi đi", syn: "expelled", ipa: "phrase" },
+        { w: "relatively", lvl: "b2", en: "in comparison with something else", vn: "Tương đối", syn: "comparatively", ipa: "/ˈrel.ə.tɪv.li/" },
+        { w: "breeding", lvl: "b2", en: "producing offspring", vn: "Sinh sản", syn: "reproduction", ipa: "/ˈbriː.dɪŋ/" },
+        { w: "poison", lvl: "b2", en: "substance that causes harm/death", vn: "Chất độc", syn: "toxin", ipa: "/ˈpɔɪ.zən/" },
+        { w: "is involved in", lvl: "b2", en: "participates in", vn: "Tham gia vào", syn: "takes part in", ipa: "phrase" },
+        { w: "mortality", lvl: "b2", en: "death rate", vn: "Tỷ lệ tử vong", syn: "death", ipa: "/mɔːˈtæl.ə.ti/" },
+        { w: "symbolic and spiritual importance", lvl: "c1", en: "significance as a symbol and in religion", vn: "Tầm quan trọng về biểu tượng và tâm linh", syn: "sacred meaning", ipa: "phrase" },
+        { w: "monitoring", lvl: "b2", en: "observing over time", vn: "Theo dõi", syn: "tracking", ipa: "/ˈmɒn.ɪ.tər.ɪŋ/" },
+        { w: "thrive", lvl: "b2", en: "grow and do well", vn: "Phát triển mạnh", syn: "flourish", ipa: "/θraɪv/" },
+        { w: "dusk", lvl: "b1", en: "twilight, evening", vn: "Hoàng hôn", syn: "sunset", ipa: "/dʌsk/" },
+        { w: "claims territory", lvl: "c1", en: "declares an area as its own", vn: "Chiếm lãnh thổ", syn: "defends range", ipa: "phrase" },
+        { w: "the spirit world", lvl: "c1", en: "realm of ghosts or gods", vn: "Thế giới tâm linh", syn: "supernatural realm", ipa: "phrase" },
+        { w: "29 centimeters", lvl: "b2", en: "measurement of length", vn: "29 xentimét", syn: "29 cm", ipa: "/ˈtwen.ti.naɪn ˈsen.tɪ.miː.təz/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
